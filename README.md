@@ -1,4 +1,4 @@
-<!-- Project purpose, published installation options and current unpublished source scope. -->
+<!-- Project overview, platform downloads and usage. -->
 # PaperBridge · 论文对照翻译
 
 Zotero 论文翻译插件：使用 DeepSeek 或 OpenAI Chat Completions 兼容服务，保留 PDF 排版、公式与图表，将译文保存为原生附件，并提供原文/译文分屏阅读、可信片段定位、原生批注和独立笔记。
@@ -13,9 +13,9 @@ Zotero 论文翻译插件：使用 DeepSeek 或 OpenAI Chat Completions 兼容�
 | --- | --- | --- |
 | Linux x64 | 0.3.7 | [自带 Python](https://github.com/MrYgoodenough/PaperBridge-zotero-plugin/releases/download/v0.3.7/paperbridge-0.3.7-linux-x64.xpi) · [本地 Python](https://github.com/MrYgoodenough/PaperBridge-zotero-plugin/releases/download/v0.3.7/paperbridge-0.3.7-linux-x64-local-python.xpi) |
 | Windows x64 | 0.3.7 | [自带 Python](https://github.com/MrYgoodenough/PaperBridge-zotero-plugin/releases/download/v0.3.7/paperbridge-0.3.7-windows-x64.xpi) · [本地 Python](https://github.com/MrYgoodenough/PaperBridge-zotero-plugin/releases/download/v0.3.7/paperbridge-0.3.7-windows-x64-local-python.xpi) |
-| macOS Apple Silicon | 独立 0.4.2 | [独立发布](https://github.com/MrYgoodenough/PaperBridge-zotero-plugin/releases/tag/v0.4.2)；既有安装包和更新通道保持独立 |
+| macOS Apple Silicon | 0.4.3 | [自带 Python](https://github.com/MrYgoodenough/PaperBridge-zotero-plugin/releases/download/v0.4.3/paperbridge-0.4.3-macos-arm64.xpi) · [本地 Python](https://github.com/MrYgoodenough/PaperBridge-zotero-plugin/releases/download/v0.4.3/paperbridge-0.4.3-macos-arm64-local-python.xpi) |
 
-当前 `master` 已吸收 PR #3 的公式与阅读宿主增量，正在准备 **0.4.3 候选版，尚未发布**。上表 Linux/Windows freeze07 0.3.7、独立 macOS 0.4.2 的安装包、标签和更新通道均未改变；候选源码和构建检查不等同于三平台原生、升级或付费公式质量验收。
+macOS **0.4.3** 的包内依赖要求 macOS 15 或更新版本。从 0.4.2 升级时，请下载对应 XPI 并从文件覆盖安装。两个变体及对应源码见 [0.4.3 Release](https://github.com/MrYgoodenough/PaperBridge-zotero-plugin/releases/tag/v0.4.3)。
 
 自带版包含解释器、依赖、版面模型和 tokenizer，安装后不联网补引擎资源。本地版仅借用同架构 CPython **3.12**，依赖和模型仍随包提供，不修改系统 Python。Linux 需要 glibc ≥ 2.34，并安装思源宋体等简体中文衬线字体。
 
@@ -42,7 +42,9 @@ Windows 包首次启用排版引擎时需同意随包提供的 Microsoft DLL 条
 
 详细维护边界见[映射与阅读](docs/engine-and-alignment.md)、[笔记](docs/notes.md)和[原生批注](docs/annotations.md)。
 
-### 公式 LaTeX（未发布源码增量）
+### 公式 LaTeX
+
+此功能随 macOS 0.4.3 提供。
 
 支持公式选区转写与悬停复制，优先复用原生结果或本机 JSON 缓存。转写仅使用配对的 **DeepSeek Key/URL**，固定 **deepseek-flash**，不借用其他兼容服务配置；未命中的转换可能收费，结果仍需人工复核。公式缓存为本机数据，不等同于可同步的阅读映射附件。
 
